@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار C++ العملي التفاعلي (مواصفات د. صفاء) · Eng. Ahmed Eid</title>
+<meta name="description" content="اختبار C++ العملي التفاعلي الشامل — Trace the Code و Find the Error و MCQ وصح وغلط — إعداد Eng. Ahmed Eid">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<style>
+:root {
+  --primary: #118779;
+  --primary-dark: #0f4a43;
+  --primary-soft: #eefaf7;
+  --mint: #e6f6f4;
+  --mint-border: #b7e6dc;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --ok-border: #6ee7b7;
+  --bad: #e11d48;
+  --bad-soft: #fff1f2;
+  --bad-border: #fda4af;
+  --ink: #0f2a2e;
+  --text: #334155;
+  --muted: #64748b;
+  --bg: #f4f8f7;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --shadow: 0 2px 6px rgba(15,42,46,.04), 0 12px 30px rgba(15,42,46,.07);
+  --font: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+  --en: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  --mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
+  min-height: 100vh; line-height: 1.65;
+  background-image: radial-gradient(circle at 12% 10%, rgba(17,135,121,.08) 0%, transparent 42%),
+                    radial-gradient(circle at 88% 85%, rgba(2,132,199,.07) 0%, transparent 45%);
+}
+.hidden { display: none !important; }
+
+/* ===== Top Header ===== */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(135deg, #0f4a43, #118779);
+  color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+  box-shadow: 0 4px 12px rgba(17,135,121,.25);
+}
+.brand-txt strong { display: block; font-size: .95rem; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.brand-txt span { font-size: .74rem; color: var(--muted); font-weight: 600; }
+.author-chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 16px;
+  background: var(--mint); border: 1px solid var(--mint-border); border-radius: 999px;
+  font-size: .8rem; font-weight: 800; color: var(--primary-dark);
+}
+.author-chip .en-name { font-family: var(--en); direction: ltr; color: var(--primary); }
+
+/* ===== Main Container ===== */
+.wrap { width: min(840px, calc(100% - 28px)); margin: 22px auto 46px; }
+
+/* ===== Welcome Screen ===== */
+.welcome-card {
+  background: var(--card); border: 1px solid var(--mint-border); border-radius: 24px;
+  overflow: hidden; box-shadow: var(--shadow); animation: popIn .35s ease;
+}
+@keyframes popIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.w-hero {
+  background: linear-gradient(135deg, #0f4a43 0%, #0f645a 55%, #128072 100%);
+  color: #fff; padding: 32px 26px 26px; text-align: center;
+}
+.w-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 16px;
+  background: rgba(255,255,255,.15); border-radius: 999px;
+  font-size: .75rem; font-weight: 700; margin-bottom: 12px; direction: ltr; font-family: var(--en);
+}
+.w-hero h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3.6vw, 2.05rem); font-weight: 900; line-height: 1.3; }
+.w-hero h1 span { color: #7ee0cf; }
+.w-hero p { margin: 0; font-size: .92rem; color: rgba(255,255,255,.88); }
+.w-author-badge {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 15px;
+  background: #fff; color: var(--primary-dark); padding: 7px 22px; border-radius: 999px;
+  font-weight: 800; font-size: .92rem; box-shadow: 0 4px 16px rgba(0,0,0,.18);
+}
+.w-author-badge span.en { font-family: var(--en); direction: ltr; color: var(--primary); font-weight: 800; }
+
+.w-body { padding: 26px 28px 30px; }
+.field-lbl {
+  display: flex; align-items: center; gap: 7px; font-size: .92rem; font-weight: 800;
+  color: var(--ink); margin-bottom: 8px;
+}
+.field-lbl i { color: var(--primary); font-size: 1.1rem; }
+.name-input {
+  width: 100%; padding: 14px 18px; border: 2px solid var(--border); border-radius: 14px;
+  font-family: var(--font); font-size: 1.02rem; font-weight: 700; color: var(--ink);
+  background: #f8fafc; outline: none; transition: .2s;
+}
+.name-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(17,135,121,.12); }
+.name-err { color: var(--bad); font-size: .8rem; font-weight: 700; margin-top: 6px; display: none; }
+
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 20px; }
+.mode-card {
+  position: relative; border: 2px solid var(--border); border-radius: 16px; padding: 16px;
+  background: #fff; cursor: pointer; transition: .2s; text-align: right;
+}
+.mode-card:hover { border-color: var(--mint-border); background: #fafefe; }
+.mode-card.active {
+  border-color: var(--primary); background: var(--primary-soft);
+  box-shadow: 0 6px 18px rgba(17,135,121,.12);
+}
+.mode-icon {
+  width: 40px; height: 40px; border-radius: 11px; background: var(--mint); color: var(--primary);
+  display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 10px;
+}
+.mode-card.active .mode-icon { background: var(--primary); color: #fff; }
+.mode-title { font-size: .95rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.mode-desc { font-size: .8rem; color: var(--muted); line-height: 1.55; }
+.mode-check {
+  position: absolute; top: 14px; left: 14px; width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; color: transparent; transition: .2s;
+}
+.mode-card.active .mode-check { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.chip-btn {
+  border: 1.5px solid var(--border); background: #fff; color: var(--text);
+  padding: 7px 14px; border-radius: 999px; font-family: var(--font); font-size: .8rem;
+  font-weight: 700; cursor: pointer; transition: .18s;
+}
+.chip-btn:hover { border-color: var(--primary); color: var(--primary); }
+.chip-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.shuffle-toggle {
+  display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; font-weight: 700;
+  color: var(--ink); cursor: pointer; margin-bottom: 20px; user-select: none;
+}
+.shuffle-toggle input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+
+.btn-start {
+  width: 100%; padding: 15px 24px; border: none; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(135deg, #0f645a, #118779); color: #fff;
+  font-family: var(--font); font-size: 1.08rem; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  box-shadow: 0 8px 22px rgba(17,135,121,.28); transition: .2s;
+}
+.btn-start:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+/* ===== Quiz HUD ===== */
+.hud {
+  background: var(--card); border: 1px solid var(--mint-border); border-radius: 18px;
+  padding: 14px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.hud-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.hud-user { display: flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 800; color: var(--ink); }
+.hud-user i { color: var(--primary); font-size: 1.15rem; }
+.hud-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hbadge {
+  padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.hb-mode { background: var(--accent-soft); color: var(--accent); }
+.hb-score { background: var(--ok-soft); color: var(--ok); }
+.hb-prog { background: var(--mint); color: var(--primary-dark); }
+.hb-reset {
+  background: #f1f5f9; color: var(--text); border: 1px solid var(--border); cursor: pointer;
+  font-family: var(--font);
+}
+.hb-reset:hover { background: #e2e8f0; }
+
+.pbar-wrap { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.pbar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #118779, #34d3b8); transition: width .3s ease; }
+
+.qnav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; direction: ltr; }
+.qdot {
+  width: 31px; height: 27px; border-radius: 8px; border: 1.5px solid var(--border);
+  background: #fff; color: var(--muted); font-family: var(--en); font-size: .73rem; font-weight: 800;
+  cursor: pointer; transition: .15s; display: inline-flex; align-items: center; justify-content: center;
+}
+.qdot:hover { border-color: var(--primary); color: var(--primary); }
+.qdot.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.qdot.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.qdot.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.qdot.current {
+  border-color: var(--primary-dark) !important;
+  box-shadow: 0 0 0 3px rgba(17,135,121,.25);
+  transform: translateY(-1px);
+  font-weight: 900;
+}
+
+/* ===== Single Question Card ===== */
+.qcard {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+  margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow);
+  animation: popIn .22s ease;
+}
+.qcard.state-ok { border-color: var(--ok-border); }
+.qcard.state-bad { border-color: var(--bad-border); }
+.qhead {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 13px 20px; background: #f8fafc; border-bottom: 1px solid var(--border);
+}
+.qhead-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.qnum {
+  background: var(--primary); color: #fff; font-family: var(--en); font-size: .78rem;
+  font-weight: 800; padding: 3px 11px; border-radius: 8px; direction: ltr;
+}
+.qtype {
+  font-size: .72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border);
+}
+.qtype.tf { background: var(--accent-soft); color: var(--accent); border-color: #bae6fd; }
+.qtype.trace { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+.qtype.error { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-border); }
+.qtopic { font-size: .78rem; font-weight: 700; color: var(--muted); }
+
+.qbody { padding: 22px 24px 24px; }
+.q-en {
+  direction: ltr; text-align: left; font-family: var(--en); font-size: 1.06rem; font-weight: 800;
+  color: var(--ink); line-height: 1.55; border-left: 4px solid var(--primary); padding-left: 13px;
+  margin-bottom: 10px;
+}
+.q-en code, .q-ar code, .fb-box code, .opt-btn code {
+  font-family: var(--mono); font-weight: 700; font-size: .92em;
+  background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a;
+  padding: 1px 5px; border-radius: 5px; direction: ltr; unicode-bidi: isolate;
+}
+.trans-row { margin-bottom: 14px; }
+.trans-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+  border-radius: 999px; border: 1.5px solid var(--mint-border); background: var(--primary-soft);
+  color: var(--primary-dark); font-family: var(--font); font-size: .8rem; font-weight: 800;
+  cursor: pointer; transition: .18s;
+}
+.trans-btn:hover { background: var(--mint); border-color: var(--primary); }
+.trans-btn.open { background: var(--primary); color: #fff; border-color: var(--primary); }
+.q-ar {
+  direction: rtl; text-align: right; font-size: .95rem; font-weight: 700; color: var(--text);
+  line-height: 1.65; background: #f8fafc; border: 1px solid var(--border);
+  border-right: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px;
+  margin-top: 9px; animation: popIn .2s ease;
+}
+
+/* ===== Prominent Bold C++ Code Block ===== */
+.code-box {
+  direction: ltr; text-align: left; margin: 12px 0 16px;
+  border-radius: 14px; overflow: hidden;
+  border: 1.8px solid #1e293b; background: #0f172a;
+  box-shadow: 0 6px 18px rgba(15,23,42,.12);
+}
+.code-bar {
+  background: #1e293b; color: #e2e8f0; padding: 6px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono); font-size: .74rem; font-weight: 700;
+  border-bottom: 1px solid #334155;
+}
+.code-bar .dots { display: inline-flex; gap: 5px; align-items: center; }
+.code-bar .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.code-tag {
+  background: #118779; color: #fff; padding: 1px 8px; border-radius: 6px; font-size: .7rem;
+}
+.code-box pre {
+  margin: 0; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--mono); font-size: .92rem; font-weight: 700;
+  line-height: 1.6; color: #f8fafc; white-space: pre;
+}
+
+.opts { display: grid; gap: 10px; direction: ltr; }
+.opt-btn {
+  width: 100%; text-align: left; font-family: var(--en); font-size: .95rem; font-weight: 600;
+  color: var(--ink); background: #fff; border: 1.8px solid var(--border); border-radius: 14px;
+  padding: 13px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  transition: .18s;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn:disabled { cursor: default; }
+.opt-ltr {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--ink);
+  font-size: .8rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: #0c4a6e; font-weight: 700; }
+.opt-btn.selected .opt-ltr { background: var(--accent); color: #fff; border-color: var(--accent); }
+.opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); color: #065f46; font-weight: 700; }
+.opt-btn.correct .opt-ltr { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); color: #9f1239; font-weight: 700; }
+.opt-btn.wrong .opt-ltr { background: var(--bad); color: #fff; border-color: var(--bad); }
+.opt-tag {
+  margin-left: auto; font-size: .72rem; font-weight: 800; padding: 2px 10px;
+  border-radius: 999px; white-space: nowrap;
+}
+.opt-btn.correct .opt-tag { background: var(--ok); color: #fff; }
+.opt-btn.wrong .opt-tag { background: var(--bad); color: #fff; }
+
+/* Personalized Feedback Box */
+.fb-box {
+  margin-top: 16px; padding: 14px 17px; border-radius: 14px; direction: rtl;
+  font-size: .94rem; line-height: 1.8; animation: popIn .22s ease;
+}
+.fb-box.ok { background: var(--ok-soft); border: 1.5px solid var(--ok-border); color: #064e3b; }
+.fb-box.bad { background: var(--bad-soft); border: 1.5px solid var(--bad-border); color: #881337; }
+.fb-title { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: .98rem; margin-bottom: 4px; flex-wrap: wrap; }
+.fb-box.ok .fb-title i { color: var(--ok); font-size: 1.2rem; }
+.fb-box.bad .fb-title i { color: var(--bad); font-size: 1.2rem; }
+.fb-ans-pill {
+  display: inline-block; direction: ltr; font-family: var(--mono); font-weight: 700; font-size: .86rem;
+  background: #fff; padding: 1px 10px; border-radius: 7px; border: 1px solid currentColor; margin: 0 3px;
+}
+
+/* ===== Navigation Bar ===== */
+.q-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--mint-border); border-radius: 16px;
+  padding: 12px 16px; box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.nav-btn {
+  padding: 10px 20px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: #fff; color: var(--ink); font-family: var(--font); font-size: .9rem; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: .18s;
+}
+.nav-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+.nav-btn.primary {
+  background: linear-gradient(135deg, #0f645a, #118779); color: #fff; border-color: transparent;
+  box-shadow: 0 5px 14px rgba(17,135,121,.25);
+}
+.nav-btn.primary:hover:not(:disabled) { color: #fff; filter: brightness(1.06); }
+.nav-btn.submit-btn {
+  background: linear-gradient(135deg, #0369a1, #0284c7); color: #fff; border-color: transparent;
+  box-shadow: 0 5px 14px rgba(2,132,199,.25);
+}
+.nav-btn.submit-btn:hover:not(:disabled) { color: #fff; filter: brightness(1.06); }
+.nav-counter { font-size: .86rem; font-weight: 800; color: var(--muted); }
+
+.early-submit { text-align: center; margin-top: 4px; margin-bottom: 14px; }
+.early-submit-btn {
+  background: transparent; border: 1.5px dashed var(--mint-border); color: var(--primary-dark);
+  padding: 8px 18px; border-radius: 11px; font-family: var(--font); font-size: .84rem; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: .18s;
+}
+.early-submit-btn:hover { background: var(--mint); border-style: solid; }
+
+/* ===== Results Card ===== */
+.result-card {
+  background: var(--card); border: 2px solid var(--mint-border); border-radius: 22px;
+  padding: 26px; margin-bottom: 20px; box-shadow: var(--shadow); text-align: center;
+  animation: popIn .35s ease;
+}
+.res-ring { width: 126px; height: 126px; margin: 0 auto 12px; position: relative; }
+.res-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.res-pct {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font-family: var(--en);
+}
+.res-pct strong { font-size: 1.65rem; font-weight: 900; color: var(--primary-dark); line-height: 1; }
+.res-pct span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.res-msg { font-size: 1.15rem; font-weight: 900; color: var(--ink); margin: 6px 0 4px; }
+.res-sub { font-size: .88rem; color: var(--muted); margin: 0 0 16px; }
+.res-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 480px; margin: 0 auto 18px; }
+.rstat { padding: 10px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); }
+.rstat strong { display: block; font-size: 1.25rem; font-family: var(--en); }
+.rstat span { font-size: .76rem; font-weight: 700; color: var(--muted); }
+.rstat.ok strong { color: var(--ok); }
+.rstat.bad strong { color: var(--bad); }
+.rstat.tot strong { color: var(--primary); }
+.res-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.btn-sec {
+  padding: 10px 18px; border-radius: 11px; border: 1.5px solid var(--mint-border);
+  background: var(--primary-soft); color: var(--primary-dark); font-family: var(--font);
+  font-size: .86rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-sec:hover { background: var(--mint); }
+.btn-sec.danger { border-color: var(--bad-border); background: var(--bad-soft); color: var(--bad); }
+
+/* ===== Footer ===== */
+.foot {
+  text-align: center; padding: 20px 16px; margin-top: 26px;
+  color: var(--muted); font-size: .82rem; font-weight: 700;
+}
+.foot-sig {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+  padding: 7px 22px; border-radius: 999px; background: var(--primary-dark); color: #7ee0cf;
+  font-family: var(--en); font-size: .88rem; font-weight: 800; direction: ltr;
+}
+
+@media (max-width: 640px) {
+  .mode-grid { grid-template-columns: 1fr; }
+  .w-body, .qbody { padding: 16px; }
+  .res-stats { grid-template-columns: 1fr; }
+  .q-controls { justify-content: center; }
+  .code-box pre { font-size: .82rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon"><i class="ri-code-s-slash-line"></i></div>
+    <div class="brand-txt">
+      <strong>اختبار C++ العملي التفاعلي (مواصفات د. صفاء)</strong>
+      <span>Trace the Code · Find the Error · MCQ &amp; صح/غلط · متحقق عبر g++</span>
+    </div>
+  </div>
+  <div class="author-chip">
+    <i class="ri-sparkling-2-fill"></i>
+    <span>إعداد:</span>
+    <span class="en-name">Eng. Ahmed Eid</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== WELCOME SCREEN ===== -->
+  <section id="welcomeScreen" class="welcome-card">
+    <div class="w-hero">
+      <div class="w-pill"><i class="ri-terminal-box-line"></i> 45 VERIFIED C++ QUESTIONS · REVISION + LABS 2–7 + ASSIGNMENTS 1–3</div>
+      <h1>اختبر نفسك في مادة <span>C++ العملي</span></h1>
+      <p>سؤال واحد في كل شاشة لتركيز أعلى — تدريب عملي كامل على Trace the Code و Find the Error و MCQ وصح وغلط</p>
+      <div class="w-author-badge">
+        <i class="ri-award-fill" style="color:#118779;"></i>
+        إعداد: <span class="en">Eng. Ahmed Eid</span>
+      </div>
+    </div>
+
+    <div class="w-body">
+      <div style="margin-bottom: 18px;">
+        <label class="field-lbl" for="studentName"><i class="ri-user-smile-line"></i> اكتب اسمك عشان نناديلك بيه طول الاختبار:</label>
+        <input id="studentName" class="name-input" type="text" placeholder="مثال: أحمد / سارة / يوسف..." autocomplete="off">
+        <div id="nameErr" class="name-err"><i class="ri-error-warning-line"></i> من فضلك اكتب اسمك الأول عشان نبدأ!</div>
+      </div>
+
+      <div class="field-lbl"><i class="ri-settings-3-line"></i> اختار نظام التصحيح اللي يريحك:</div>
+      <div class="mode-grid">
+        <div class="mode-card active" data-mode="instant" id="modeInstant">
+          <div class="mode-check"><i class="ri-check-line"></i></div>
+          <div class="mode-icon"><i class="ri-flashlight-line"></i></div>
+          <div class="mode-title">تصحيح فوري (سؤال بسؤال)</div>
+          <div class="mode-desc">أول ما تختار إجابة، السؤال يتصحح فورًا ويقولك لو غلطت الصح إيه وليه.</div>
+        </div>
+        <div class="mode-card" data-mode="exam" id="modeExam">
+          <div class="mode-check"><i class="ri-check-line"></i></div>
+          <div class="mode-icon"><i class="ri-file-list-3-line"></i></div>
+          <div class="mode-title">نظام امتحان (بعد تسليم الكل)</div>
+          <div class="mode-desc">تحل سؤال ورا سؤال براحتك وفي الآخر تضغط «تسليم» عشان تطلع درجتك وتراجع أخطاءك.</div>
+        </div>
+      </div>
+
+      <div class="field-lbl"><i class="ri-filter-3-line"></i> اختار نوع أو نطاق الأسئلة:</div>
+      <div class="filter-row" id="topicFilters">
+        <button type="button" class="chip-btn active" data-topic="ALL">الكل (45 سؤال)</button>
+        <button type="button" class="chip-btn" data-topic="TRACE">Trace the Code (12)</button>
+        <button type="button" class="chip-btn" data-topic="ERROR">Find the Error (8)</button>
+        <button type="button" class="chip-btn" data-topic="LAB7">LAB 7 المصفوفات (15)</button>
+        <button type="button" class="chip-btn" data-topic="MCQ_GEN">MCQ باقي المنهج (10)</button>
+      </div>
+
+      <label class="shuffle-toggle">
+        <input type="checkbox" id="shuffleCheck">
+        <span>لخبط ترتيب الأسئلة عشوائيًا (وضع التدريب الحقيقي)</span>
+      </label>
+
+      <button type="button" class="btn-start" id="startBtn">
+        <i class="ri-play-circle-fill" style="font-size:1.3rem;"></i>
+        يلا نبدأ الاختبار!
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <section id="quizScreen" class="hidden">
+    <div class="hud">
+      <div class="hud-top">
+        <div class="hud-user">
+          <i class="ri-user-star-fill"></i>
+          <span>أهلاً يا <span id="hudName" style="color:var(--primary);"></span></span>
+        </div>
+        <div class="hud-badges">
+          <span class="hbadge hb-mode" id="hudMode"></span>
+          <span class="hbadge hb-prog" id="hudProg">0 / 45</span>
+          <span class="hbadge hb-score" id="hudScore">الدرجة: 0</span>
+          <button type="button" class="hbadge hb-reset" id="homeBtn"><i class="ri-home-4-line"></i> تغيير الإعدادات</button>
+        </div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar-fill" id="pbarFill"></div></div>
+      <div class="qnav" id="qNav"></div>
+    </div>
+
+    <div id="resultCard" class="result-card hidden"></div>
+    <div id="questionSlot"></div>
+    <div id="qControls" class="q-controls"></div>
+
+    <div id="earlySubmitWrap" class="early-submit hidden">
+      <button type="button" class="early-submit-btn" id="earlySubmitBtn">
+        <i class="ri-send-plane-fill"></i>
+        <span id="earlySubmitTxt">تسليم الامتحان الآن وحساب النتيجة</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>مراجعة C++ العملي (مواصفات د. صفاء) · Revision C++ + LABs 2–7 + Assignments 1–3</div>
+    <div class="foot-sig">✦ Crafted by Eng. Ahmed Eid ✦</div>
+  </footer>
+</main>
+
+<script>
+const ALL_QUESTIONS = [
+  // ================= FIND THE ERROR (8 QUESTIONS) =================
+  {
+    id: "ERR-1", topic: "ERROR", topicAr: "Revision Q1 · الحلقات اللانهائية", type: "ERROR",
+    q: "What is the logic error in this loop intended to print 10 down to 1, and how do you fix it?",
+    qAr: "ما هو الخطأ المنطقي في هذه الحلقة المفترض أن تطبع من 10 إلى 1 تنازلياً، وكيف نصلحه؟",
+    code: 'for (int i = 10; i >= 1; i++) {\n    cout << i << " ";\n}',
+    opts: [
+      "Change i >= 1 to i <= 1",
+      "Change i++ to i-- (currently causes an infinite loop)",
+      "Add a semicolon after the for header",
+      "Initialize i = 0 instead of 10"
+    ],
+    ans: 1,
+    why: "المتغير i بيبدأ من 10 والشرط i >= 1، فكتابة i++ بتخليه يزيد (11, 12, 13...) ويبعد عن الـ 1 فتبقى Infinite Loop. الحل الصحيح استبدال i++ بـ i--."
+  },
+  {
+    id: "ERR-2", topic: "ERROR", topicAr: "Revision Q2 · فخ الفاصلة المنقوطة", type: "ERROR",
+    q: "What happens when you compile and run this code?",
+    qAr: "ماذا يحدث عند ترجمة وتشغيل هذا الكود؟",
+    code: 'for (int i = 0; i < 5; i++); {\n    cout << "Value: " << i << endl;\n}',
+    opts: [
+      "Prints Value: 0 through Value: 4",
+      "Prints Value: 5 once",
+      "Compilation Error (i is not declared in this scope because of ';')",
+      "Causes an infinite loop"
+    ],
+    ans: 2,
+    why: "الفاصلة المنقوطة ; بعد القوس قفلت حلقة for على جملة فاضية! وبما إن i متعرف جوه الـ for فمات أول ما قفلت، فالسطر اللي بعده يدي Compilation Error."
+  },
+  {
+    id: "ERR-3", topic: "ERROR", topicAr: "Revision Q3 · حلقة do-while", type: "ERROR",
+    q: "Identify BOTH errors in this do-while loop meant to print 1 2 3 4 5:",
+    qAr: "حدد الخطأين الموجودين في حلقة do-while التالية المطلوب منها طباعة 1 2 3 4 5:",
+    code: 'int i = 1;\ndo {\n    cout << i << " ";\n} while (i <= 5)',
+    opts: [
+      "Missing i++ inside the loop AND missing semicolon (;) after while (i <= 5)",
+      "Only missing semicolon (;) after while",
+      "Change do to for and i <= 5 to i < 5",
+      "i should start at 0 instead of 1"
+    ],
+    ans: 0,
+    why: "الكود فيه خطأين: (1) خطأ نحوي: نسيان ; بعد while (i <= 5) لأن do-while هي الحلقة الوحيدة اللي لازم تنتهي بـ ;. (2) خطأ منطقي: نسيان i++ فهتطبع 1 للأبد."
+  },
+  {
+    id: "ERR-4", topic: "ERROR", topicAr: "Assignment 1 Q3 · الأخطاء الأساسية", type: "ERROR",
+    q: "What are the errors in this snippet?",
+    qAr: "ما الأخطاء الموجودة في هذا الكود؟",
+    code: 'int a = 5;\ncout >> A;',
+    opts: [
+      "Only wrong stream operator (>> instead of <<)",
+      "Only undeclared identifier A (C++ is case-sensitive)",
+      "Both: cout must use << AND A is undeclared (variable is lowercase a)",
+      "No errors; prints 5"
+    ],
+    ans: 2,
+    why: "في خطأين واضحين: cout بتستخدم << مش >>، وكمان C++ حساسة لحالة الأحرف (Case-sensitive) فالمتغير A كابيتال غير معرّف لأن المتغير الأصلي a سمول."
+  },
+  {
+    id: "ERR-5", topic: "ERROR", topicAr: "Assignment 1 Q3 · أنواع البيانات", type: "ERROR",
+    q: "Spot the main syntax/type error in this block:",
+    qAr: "اكتشف الخطأ الأساسي في نوع البيانات والطباعة في الكود التالي:",
+    code: 'int x = 10;\nbyte b = 50000;\ncout << x;',
+    opts: [
+      "x cannot equal 10",
+      "There is no built-in 'byte' type in standard C++ (use int for 50000)",
+      "cout cannot print int variables",
+      "Missing return 1;"
+    ],
+    ans: 1,
+    why: "مفيش نوع بيانات أساسي اسمه byte في C++ القياسية (وحتى unsigned char أقصاها 255 مش 50000)، فالحل نستخدم int b = 50000;."
+  },
+  {
+    id: "ERR-6", topic: "ERROR", topicAr: "Assignment 1 Q4 · قواعد أسماء المتغيرات", type: "ERROR",
+    q: "Which of the following is a VALID C++ identifier (variable name)?",
+    qAr: "أي من الأسماء التالية يُعد اسم متغير (Identifier) صحيحاً في C++؟",
+    opts: ["4th_place", "mid name", "void", "A2z"],
+    ans: 3,
+    why: "A2z صحيح لأنه يبدأ بحرف ولا يحتوي مسافات ولا كلمات محجوزة. أما 4th_place يبدأ برقم، و mid name فيه مسافة، و void كلمة محجوزة في اللغة."
+  },
+  {
+    id: "ERR-7", topic: "ERROR", topicAr: "Assignment 2 Part IV-D1 · فخ while", type: "ERROR",
+    q: "What happens when this code runs?",
+    qAr: "ماذا يحدث عند تشغيل هذا الكود؟",
+    code: 'int x = 1;\nwhile (x <= 5);\n{\n    cout << x << " ";\n    x++;\n}',
+    opts: [
+      "Prints 1 2 3 4 5",
+      "Prints 1 only",
+      "Infinite Loop (hangs forever because of ';' after while)",
+      "Compilation Error"
+    ],
+    ans: 2,
+    why: "الفاصلة المنقوطة ; بعد while (x <= 5); خلت جسم الحلقة فاضي! فالمتغير x بيفضل بـ 1 للأبد ومبيوصلش أبداً لسطر x++ فتدخل في Infinite Loop."
+  },
+  {
+    id: "ERR-8", topic: "ERROR", topicAr: "LAB 6 Ex1 · مقارنة الحلقات", type: "ERROR",
+    q: "Which of the following loops is 100% VALID and terminates cleanly?",
+    qAr: "أي من الحلقات التالية صحيحة 100% وتنتهي بشكل سليم بدون أخطاء أو دوران لا نهائي؟",
+    opts: [
+      "for (int i = 1; i >= 1; i++) cout << i;",
+      "for (int i = 0; i < 10; i++); cout << i;",
+      "int i = 0; do { cout << i; i++; } while (i < 10);",
+      "int i = 0; do { cout << i; i++; } while (i < 10)"
+    ],
+    ans: 2,
+    why: "الاختيار C صحيح تماماً ويطبع من 0 لـ 9. أما A فهي Infinite Loop، و B فيها فخ ; فيخرج i بره النطاق، و D ناقصة ; في آخر do-while."
+  },
+
+  // ================= TRACE THE CODE (12 QUESTIONS) =================
+  {
+    id: "TRC-1", topic: "TRACE", topicAr: "Revision Q10 · break و continue", type: "TRACE",
+    q: "Trace the code carefully and choose the EXACT output:",
+    qAr: "تتبع الكود سطراً بسطر واختر المخرج الدقيق:",
+    code: 'for (int i = 1; i <= 20; i++) {\n    if (i % 3 == 0) continue;\n    if (i == 16) break;\n    cout << i << " ";\n}',
+    opts: [
+      "1 2 4 5 7 8 10 11 13 14",
+      "1 2 4 5 7 8 10 11 13 14 16",
+      "3 6 9 12 15",
+      "1 2 4 5 7 8 10 11 13 14 16 17 19 20"
+    ],
+    ans: 0,
+    why: "continue بتتخطى مضاعفات 3 (3, 6, 9, 12, 15)، وعند i == 16 بتنفذ break وتخرج من الحلقة قبل سطر الطباعة، فالناتج الدقيق هو 1 2 4 5 7 8 10 11 13 14."
+  },
+  {
+    id: "TRC-2", topic: "TRACE", topicAr: "Assignment 3 P1 · تخطي وتوقف", type: "TRACE",
+    q: "What is the exact output of this program?",
+    qAr: "ما هو المخرج الدقيق لهذا البرنامج؟",
+    code: 'int total = 0;\nfor (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) continue;\n    if (i == 9) break;\n    cout << i << " ";\n    total += i;\n}\ncout << "\\nTotal = " << total;',
+    opts: [
+      "1 3 5 7 9  /  Total = 25",
+      "1 3 5 7  /  Total = 16",
+      "2 4 6 8  /  Total = 20",
+      "1 3 5 7  /  Total = 25"
+    ],
+    ans: 1,
+    why: "الأرقام الزوجية بتتخطى بـ continue، وعند 9 بيحصل break قبل الطباعة والجمع. فبتطبع 1 3 5 7 ومجموعهم 1+3+5+7 = 16."
+  },
+  {
+    id: "TRC-3", topic: "TRACE", topicAr: "Revision Q13 · جمع خانات رقم", type: "TRACE",
+    q: "If the user enters 4729, what are count and sum at the end?",
+    qAr: "إذا أدخل المستخدم الرقم 4729، ما قيمة عدد الخانات (count) ومجموعها (sum) في النهاية؟",
+    code: 'int n = 4729, count = 0, sum = 0;\nwhile (n > 0) {\n    sum += n % 10;\n    n /= 10;\n    count++;\n}\ncout << count << " " << sum;',
+    opts: ["4 22", "4 20", "3 22", "5 22"],
+    ans: 0,
+    why: "الرقم 4729 مكون من 4 خانات: 9 + 2 + 7 + 4 = 22. في كل لفة n % 10 بتاخد آخر خانة و n /= 10 بتشيلها."
+  },
+  {
+    id: "TRC-4", topic: "TRACE", topicAr: "Revision Q14 · عكس رقم صحيح", type: "TRACE",
+    q: "What does this loop print for n = 12345?",
+    qAr: "ماذا تطبع هذه الحلقة عندما تكون n = 12345؟",
+    code: 'int n = 12345, rev = 0;\nwhile (n > 0) {\n    rev = rev * 10 + (n % 10);\n    n /= 10;\n}\ncout << rev;',
+    opts: ["15", "54321", "12345", "5"],
+    ans: 1,
+    why: "المعادلة rev = rev * 10 + (n % 10) بتزحزح الرقم المعكوس خانة للشمال وتضيف آخر خانة من n، فالنتيجة 54321."
+  },
+  {
+    id: "TRC-5", topic: "TRACE", topicAr: "Assignment 1 Q6 · أولوية العمليات", type: "TRACE",
+    q: "What is the exact value of c printed by this code?",
+    qAr: "ما القيمة الدقيقة للمتغير c التي يطبعها هذا الكود؟",
+    code: 'int c = 3 / 3 + 4 - 4 * 4 + 5;\ncout << c;',
+    opts: ["-6", "2", "-2", "6"],
+    ans: 0,
+    why: "الأولوية للضرب والقسمة أولاً: (3/3) + 4 - (4*4) + 5 = 1 + 4 - 16 + 5 = -6."
+  },
+  {
+    id: "TRC-6", topic: "TRACE", topicAr: "Assignment 2 Part IV-A & B · while vs do-while", type: "TRACE",
+    q: "What is the output of these two loops?",
+    qAr: "ما هو مخرج هاتين الحلقتين؟",
+    code: 'int x = 15;\nwhile (x <= 10) { cout << x << " "; x++; }\ndo { cout << x; x++; } while (x <= 10);',
+    opts: ["Nothing", "15 15", "15", "Infinite loop"],
+    ans: 2,
+    why: "حلقة while الأولى بتفحص الشرط الأول (15 <= 10 خطأ) فمتطبعش حاجة (0 لفات). أما do-while بتنفذ مرة واحدة قبل الفحص فتطبع 15."
+  },
+  {
+    id: "TRC-7", topic: "TRACE", topicAr: "Assignment 2 Part IV-D2 · فخ else;", type: "TRACE",
+    q: "Trace this snippet carefully — notice the semicolon after else!",
+    qAr: "تتبع هذا الكود بدقة وانتبه للفاصلة المنقوطة بعد كلمة else!",
+    code: 'int temp = 25;\nif (temp > 30)\n    cout << "Hot ";\nelse;\n    cout << "Moderate";',
+    opts: ["Hot", "Moderate", "Hot Moderate", "Nothing"],
+    ans: 1,
+    why: "الشرط 25 > 30 خطأ، والفاصلة بعد else; بتقفل الـ else على جملة فاضية، وبالتالي سطر Moderate خارج الـ if/else تماماً فيُطبع دائماً!"
+  },
+  {
+    id: "TRC-8", topic: "TRACE", topicAr: "LAB 6 Ex2 · شرط التوقف الدقيق", type: "TRACE",
+    q: "What is the LAST number printed by this loop?",
+    qAr: "ما هو آخر رقم تطبعه هذه الحلقة؟",
+    code: 'for (int i = 10; i > 1; i--) {\n    cout << i << " ";\n}',
+    opts: ["1", "2", "0", "10"],
+    ans: 1,
+    why: "انتبه للشرط: i > 1 مش i >= 1! فلما توصل i لـ 1 الشرط بيكون خطأ والحلقة بتقف، فآخر رقم بيتطبع هو 2."
+  },
+  {
+    id: "TRC-9", topic: "TRACE", topicAr: "LAB 6 Ex5 · عدد لفات الحلقات المتداخلة", type: "TRACE",
+    q: "How many times does cout execute in total?",
+    qAr: "كم مرة يتنفذ سطر الطباعة بالإجمالي؟",
+    code: 'for (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 2; j++) {\n        cout << "*";\n    }\n}',
+    opts: ["5", "6", "3", "9"],
+    ans: 1,
+    why: "الحلقة الخارجية بتلف 3 مرات (0, 1, 2) ومع كل لفة الحلقة الداخلية بتلف مرتين (0, 1)، يبقى الإجمالي 3 × 2 = 6 نجوم."
+  },
+  {
+    id: "TRC-10", topic: "TRACE", topicAr: "LAB 7 Q3.1 · أكبر عنصر في المصفوفة", type: "TRACE",
+    q: "What is the exact console output of this array snippet?",
+    qAr: "ما هو المخرج الدقيق لكود المصفوفة التالي؟",
+    code: 'double prices[] = {12.5, 29.75, 8.0, 19.25};\ndouble maxVal = prices[0];\nfor (int i = 1; i < 4; i++) {\n    if (prices[i] > maxVal) maxVal = prices[i];\n}\ncout << "Max = " << maxVal;',
+    opts: ["Max = 12.5", "Max = 19.25", "Max = 29.75", "Max = 8"],
+    ans: 2,
+    why: "الحلقة بتقارن كل عنصر بـ maxVal (اللي بدأ بـ 12.5)، وعند i=1 بتلاقي 29.75 أكبر قيمة وبتفضل هي الأكبر لآخر المصفوفة."
+  },
+  {
+    id: "TRC-11", topic: "TRACE", topicAr: "LAB 2 · القسمة الصحيحة وباقي القسمة", type: "TRACE",
+    q: "What is the exact output for amount = 580?",
+    qAr: "ما هو المخرج الدقيق عندما تكون amount = 580؟",
+    code: 'int amount = 580;\ncout << (amount / 200) << " " << (amount % 200);',
+    opts: ["2.9 180", "2 180", "3 20", "2 80"],
+    ans: 1,
+    why: "القسمة بين عددين int بتحذف الكسر (580 / 200 = 2)، وباقي القسمة 580 % 200 = 180 (فكرة مسألة فئات العملة في LAB 2)."
+  },
+  {
+    id: "TRC-12", topic: "TRACE", topicAr: "LAB 5 · سقوط حالات switch بدون break", type: "TRACE",
+    q: "What does this switch statement print when day = 2 (notice missing break)?",
+    qAr: "ماذا تطبع جملة switch التالية عند day = 2 (لاحظ غياب break)؟",
+    code: 'int day = 2;\nswitch (day) {\n    case 1: cout << "A"; break;\n    case 2: cout << "B";\n    case 3: cout << "C"; break;\n    default: cout << "D";\n}',
+    opts: ["B", "BC", "BCD", "ABC"],
+    ans: 1,
+    why: "بسبب غياب break في case 2 بيحصل Fall-through فبيطبع B ويكمل لـ case 3 ويطبع C وبعدها يلاقي break فيقف. الناتج BC."
+  },
+
+  // ================= LAB 7 ARRAYS (10 OFFICIAL MCQs + 5 T/F = 15) =================
+  {
+    id: "L7-Q1", topic: "LAB7", topicAr: "LAB 7 · تصنيف المصفوفات", type: "MCQ",
+    q: "How are C++ built-in arrays classified in the C++ type hierarchy?",
+    qAr: "كيف تُصنّف المصفوفات المدمجة (Built-in Arrays) في تسلسل الأنواع بلغة C++؟",
+    opts: ["Primitive data types", "Derived / compound composite types", "User-defined classes", "Dynamic containers"],
+    ans: 1,
+    why: "المصفوفة تتكون من عناصر متعددة متجاورة من نفس النوع وحجمها ثابت عند الإنشاء، لذا تُصنّف ضمن الـ Derived / Compound types."
+  },
+  {
+    id: "L7-Q2", topic: "LAB7", topicAr: "LAB 7 · عناصر المصفوفة", type: "MCQ",
+    q: "Which statement correctly describes all elements of a C++ array?",
+    qAr: "أي عبارة تصف جميع عناصر المصفوفة في C++ وصفاً صحيحاً؟",
+    opts: [
+      "Different types and different names",
+      "Same name and same data type, accessed by index",
+      "Same name but can hold mixed data types",
+      "Stored randomly in memory"
+    ],
+    ans: 1,
+    why: "كل عناصر المصفوفة الواحدة تشترك في نفس الاسم ونفس نوع البيانات ويتم الوصول لكل عنصر عن طريق الفهرس (Index)."
+  },
+  {
+    id: "L7-Q3", topic: "LAB7", topicAr: "LAB 7 · الفهارس الصالحة", type: "MCQ",
+    q: "What are the valid indices for an array declared as int c[11]; ?",
+    qAr: "ما هي الفهارس الصالحة (Valid Indices) لمصفوفة مُعرّفة بـ int c[11]; ؟",
+    opts: ["1 to 11", "0 to 11", "0 to 10", "1 to 10"],
+    ans: 2,
+    why: "الفهرسة في C++ بتبدأ دايماً من 0 وتنتهي عند SIZE - 1، فالمصفوفة بحجم 11 فهارسها من 0 إلى 10 فقط."
+  },
+  {
+    id: "L7-Q4", topic: "LAB7", topicAr: "LAB 7 · حجم المصفوفة بالبايت", type: "MCQ",
+    q: "How many contiguous bytes does int scores[5]; reserve (assuming 4-byte ints)?",
+    qAr: "كم بايت متجاور تحجزه المصفوفة int scores[5]; في الذاكرة (بافتراض أن int = 4 بايت)؟",
+    opts: ["5 bytes", "10 bytes", "20 bytes", "40 bytes"],
+    ans: 2,
+    why: "الحجم بالبايت = عدد العناصر × حجم العنصر الواحد = 5 × 4 = 20 بايت متجاورة في الذاكرة."
+  },
+  {
+    id: "L7-Q5", topic: "LAB7", topicAr: "LAB 7 · التهيئة الجزئية للمصفوفة", type: "MCQ",
+    q: 'After executing int counts[6] = {10, 20}; what is the value of counts[4]?',
+    qAr: 'بعد تنفيذ int counts[6] = {10, 20}; ما قيمة العنصر counts[4]؟',
+    opts: ["Garbage value", "10", "0", "20"],
+    ans: 2,
+    why: "عند التهيئة الجزئية للمصفوفة (Partial Initialization)، باقي العناصر اللي متذكرتش بتتصفّر تلقائياً وتبقى 0."
+  },
+  {
+    id: "L7-Q6", topic: "LAB7", topicAr: "LAB 7 · مصفوفة الأحرف والـ Null Terminator", type: "MCQ",
+    q: 'What is the size of the character array declared as char gradeLabel[] = "Pass"; ?',
+    qAr: 'ما هو حجم مصفوفة الأحرف المُعرّفة بـ char gradeLabel[] = "Pass"; ؟',
+    opts: ["4", "5", "6", "Compilation error"],
+    ans: 1,
+    why: 'النص "Pass" فيه 4 أحرف + حرف النهاية المخفي \'\\0\' (Null terminator) اللي بتضيفه C++ تلقائياً، يبقى الحجم الكلي 5.'
+  },
+  {
+    id: "L7-Q7", topic: "LAB7", topicAr: "LAB 7 · مكتبة std::size", type: "MCQ",
+    q: "Which C++17 header provides std::size(myList) to obtain the number of elements?",
+    qAr: "أي مكتبة في C++17 توفر الدالة std::size(myList) لمعرفة عدد عناصر المصفوفة؟",
+    opts: ["<cmath>", "<iterator>", "<cstring>", "<iomanip>"],
+    ans: 1,
+    why: "الدالة std::size() مُعرّفة في مكتبة <iterator> (ومضمّنة أيضاً في مكتبات الحاويات القياسية)."
+  },
+  {
+    id: "L7-Q8", topic: "LAB7", topicAr: "LAB 7 · خطأ تجاوز حدود المصفوفة", type: "MCQ",
+    q: "What bug occurs in: for (int i = 0; i <= SIZE; i++) cout << list[i]; ?",
+    qAr: "ما الخطأ الذي يحدث في الحلقة: for (int i = 0; i <= SIZE; i++) cout << list[i]; ؟",
+    opts: [
+      "Skips the first element",
+      "Infinite loop",
+      "Out-of-bounds access (reads list[SIZE] past the end of the array)",
+      "Syntax error"
+    ],
+    ans: 2,
+    why: "آخر عنصر صالح هو list[SIZE - 1]. استخدام <= بيخليه يقرأ list[SIZE] بره حدود المصفوفة (Out-of-bounds / Undefined Behavior)."
+  },
+  {
+    id: "L7-Q9", topic: "LAB7", topicAr: "LAB 7 · تخزين المصفوفة ثنائية الأبعاد", type: "MCQ",
+    q: "In what memory layout order are 2D array elements stored in C++?",
+    qAr: "بأي ترتيب تُخزّن عناصر المصفوفة ثنائية الأبعاد (2D Array) في ذاكرة C++؟",
+    opts: ["Column-major order", "Row-major order", "Diagonal order", "Random order"],
+    ans: 1,
+    why: "لغة C++ تخزن المصفوفة ثنائية الأبعاد صفاً تلو صف (Row-major order): الصف الأول بالكامل ثم الثاني وهكذا."
+  },
+  {
+    id: "L7-Q10", topic: "LAB7", topicAr: "LAB 7 · الوصول لعنصر في مصفوفة 2D", type: "MCQ",
+    q: "Given int matrix[3][4]; which expression accesses the 2nd row and 3rd column?",
+    qAr: "في المصفوفة int matrix[3][4]; أي تعبير يصل إلى الصف الثاني والعمود الثالث؟",
+    opts: ["matrix[2][3]", "matrix[1][2]", "matrix[2][1]", "matrix[3][2]"],
+    ans: 1,
+    why: "بما إن العد بيبدأ من 0: الصف الثاني فهرسه 1، والعمود الثالث فهرسه 2، إذن الإجابة الصحيحة هي matrix[1][2]."
+  },
+  {
+    id: "L7-TF1", topic: "LAB7", topicAr: "LAB 7 · صح أم خطأ", type: "TF",
+    q: "A simple primitive variable (like int x) holds one single value at a time, whereas an array can hold multiple values of the same type.",
+    qAr: "المتغير البسيط (مثل int x) يخزن قيمة واحدة فقط في المرة، بينما المصفوفة تخزن عدة قيم من نفس النوع.",
+    opts: ["True", "False"],
+    ans: 0,
+    why: "عبارة صحيحة 100%؛ ده الفرق الأساسي بين المتغير المفرد والمصفوفة."
+  },
+  {
+    id: "L7-TF2", topic: "LAB7", topicAr: "LAB 7 · صح أم خطأ", type: "TF",
+    q: "In C++, the compiler automatically stops execution with a runtime exception if you access an array index out of bounds (like arr[10] in int arr[5]).",
+    qAr: "في C++ يقوم المترجم تلقائياً بإيقاف البرنامج برسالة خطأ إذا تجاوزت حدود المصفوفة (Out-of-bounds).",
+    opts: ["True", "False"],
+    ans: 1,
+    why: "خطأ! C++ لا تقوم بفحص تلقائي لحدود المصفوفات المدمجة (No automatic bounds checking)، وتجاوز الحد يسبب Undefined Behavior."
+  },
+  {
+    id: "L7-TF3", topic: "LAB7", topicAr: "LAB 7 · صح أم خطأ", type: "TF",
+    q: "Declaring int zeros[5] = {}; initializes every element of the array to 0.",
+    qAr: "التصريح int zeros[5] = {}; يقوم بتهيئة جميع عناصر المصفوفة بالقيمة 0.",
+    opts: ["True", "False"],
+    ans: 0,
+    why: "عبارة صحيحة؛ الأقواس الفارغة {} تقوم بتصفير كل عناصر المصفوفة (Value-initialization)."
+  },
+  {
+    id: "L7-TF4", topic: "LAB7", topicAr: "LAB 7 · صح أم خطأ", type: "TF",
+    q: "Omitting the null terminator '\\0' in a char array can cause cout << arr to print garbage characters past the end.",
+    qAr: "نسيان حرف النهاية '\\0' في مصفوفة أحرف قد يجعل cout تطبع رموزاً عشوائية بعد نهاية المصفوفة.",
+    opts: ["True", "False"],
+    ans: 0,
+    why: "عبارة صحيحة؛ لأن cout بتفضل تطبع أحرف من الذاكرة لحد ما تقابل '\\0'."
+  },
+  {
+    id: "L7-TF5", topic: "LAB7", topicAr: "LAB 7 · صح أم خطأ", type: "TF",
+    q: "When initializing a 2D array like int arr[][3] = {{1,2,3}, {4,5,6}};, you may omit the first dimension (rows), but you MUST specify the second dimension (columns).",
+    qAr: "عند تهيئة مصفوفة 2D يمكن حذف البعد الأول (الصفوف)، ولكن يجب تحديد البعد الثاني (الأعمدة).",
+    opts: ["True", "False"],
+    ans: 0,
+    why: "عبارة صحيحة؛ المترجم يحتاج عدد الأعمدة لحساب موقع كل صف في الذاكرة، ويمكنه استنتاج عدد الصفوف تلقائياً من القيم."
+  },
+
+  // ================= MCQ GENERAL CURRICULUM (10 QUESTIONS) =================
+  {
+    id: "MCQ-1", topic: "MCQ_GEN", topicAr: "LAB 3 · التحويل الصريح للأنواع", type: "MCQ",
+    q: "What value does static_cast<int>(9.87) return in C++?",
+    qAr: "ما القيمة التي يُرجعها التحويل static_cast<int>(9.87) في C++؟",
+    opts: ["10", "9", "9.8", "Compilation error"],
+    ans: 1,
+    why: "التحويل إلى int بيعمل قصّ للجزء العشري (Truncation) ومش بيقرّب، فالناتج هو 9 مش 10."
+  },
+  {
+    id: "MCQ-2", topic: "MCQ_GEN", topicAr: "Assignment 2 · الزيادة القبلية ++x", type: "MCQ",
+    q: "After executing int bonus = 5, salary = 100; salary += ++bonus; what are salary and bonus?",
+    qAr: "بعد تنفيذ salary += ++bonus; (حيث bonus=5 و salary=100)، ما قيمتهما؟",
+    opts: ["105 and 6", "106 and 6", "105 and 5", "106 and 5"],
+    ans: 1,
+    why: "++bonus بتزود bonus الأول لـ 6، وبعدين تجمع 6 على salary فيبقى 106."
+  },
+  {
+    id: "MCQ-3", topic: "MCQ_GEN", topicAr: "Assignment 1 · الزيادة البعدية x++", type: "MCQ",
+    q: 'What is printed by: int a = 5; cout << a++ << " "; cout << a; ?',
+    qAr: 'ما المخرج الدقيق للسطرين: int a = 5; cout << a++ << " "; cout << a; ؟',
+    opts: ["6 6", "5 6", "5 5", "6 5"],
+    ans: 1,
+    why: "الزيادة البعدية a++ بتطبع القيمة القديمة 5 الأول، وبعدها تزود a لـ 6، فالسطر التاني يطبع 6."
+  },
+  {
+    id: "MCQ-4", topic: "MCQ_GEN", topicAr: "Assignment 2 · مقارنة الحلقات", type: "MCQ",
+    q: "Which loop is guaranteed to execute its body AT LEAST ONCE even if the condition is initially false?",
+    qAr: "أي حلقة تكرارية تضمن تنفيذ جسم الحلقة مرة واحدة على الأقل حتى لو كان الشرط خطأ من البداية؟",
+    opts: ["for", "while", "do-while", "range-based for"],
+    ans: 2,
+    why: "حلقة do-while بتنفذ الجسم الأول وبعدين تفحص الشرط في الآخر (Post-test loop)."
+  },
+  {
+    id: "MCQ-5", topic: "MCQ_GEN", topicAr: "Revision Q3 · قواعد الحلقات", type: "MCQ",
+    q: "Which C++ loop MUST end with a semicolon (;) right after its condition?",
+    qAr: "أي حلقة في C++ يجب أن تنتهي بفاصلة منقوطة (;) بعد الشرط مباشرة؟",
+    opts: ["for", "while", "do-while", "Nested for"],
+    ans: 2,
+    why: "حلقة do { ... } while (condition); هي الوحيدة اللي لازم تنتهي بـ ; بعد الشرط."
+  },
+  {
+    id: "MCQ-6", topic: "MCQ_GEN", topicAr: "Revision Q10 · break و continue", type: "MCQ",
+    q: "What is the exact difference between break and continue inside a loop?",
+    qAr: "ما الفرق الدقيق بين break و continue داخل الحلقات؟",
+    opts: [
+      "Both exit the loop immediately",
+      "break skips one iteration; continue exits the loop",
+      "break exits the loop immediately; continue skips only the rest of the current iteration",
+      "There is no difference"
+    ],
+    ans: 2,
+    why: "break بتخرج من الحلقة نهائياً، أما continue بتتجاهل باقي اللفة الحالية فقط وتكمل اللفة اللي بعدها."
+  },
+  {
+    id: "MCQ-7", topic: "MCQ_GEN", topicAr: "Revision Q7 · تهيئة المتغيرات التراكمية", type: "MCQ",
+    q: "Before computing a factorial/product in a loop (fact *= i;), what MUST fact be initialized to?",
+    qAr: "قبل حساب المضروب أو حاصل الضرب داخل حلقة (fact *= i;)، ما القيمة الابتدائية الواجبة لـ fact؟",
+    opts: ["0", "1", "-1", "Leave it uninitialized"],
+    ans: 1,
+    why: "الضرب في 0 هيطلع الناتج 0 دايماً! والبدء بـ 1 بيضمن صحة الضرب وكمان بيخلي 0! = 1 صح تلقائياً."
+  },
+  {
+    id: "MCQ-8", topic: "MCQ_GEN", topicAr: "Revision Q13 & Q14 · استخراج الخانات", type: "MCQ",
+    q: "To get the last digit of a positive integer n and then remove it, which two operations are used?",
+    qAr: "لاستخراج آخر خانة (الآحاد) من عدد صحيح موجب n ثم حذفها، أي عمليتين نستخدم؟",
+    opts: [
+      "n / 10 then n % 10",
+      "n % 10 then n /= 10",
+      "n % 2 then n -= 10",
+      "n / 2 then n *= 10"
+    ],
+    ans: 1,
+    why: "n % 10 بتطلع آخر خانة (مثلاً 4729 % 10 = 9)، وبعدها n /= 10 بتحذفها فيبقى 472."
+  },
+  {
+    id: "MCQ-9", topic: "MCQ_GEN", topicAr: "Assignment 3 Q3 · تنسيق الجداول setw", type: "MCQ",
+    q: "Which C++ header is required to use std::setw(5) for aligned table output?",
+    qAr: "أي مكتبة في C++ مطلوبة لاستخدام std::setw(5) لتنسيق الجداول بمسافات ثابتة؟",
+    opts: ["<iostream>", "<iomanip>", "<cmath>", "<string>"],
+    ans: 1,
+    why: "أدوات تنسيق المخرجات مثل setw و setprecision موجودة في مكتبة <iomanip>."
+  },
+  {
+    id: "MCQ-10", topic: "MCQ_GEN", topicAr: "Assignment 2 · التعيين مقابل المقارنة", type: "MCQ",
+    q: "In an if condition, which operator checks whether two values are EQUAL?",
+    qAr: "داخل شرط if، أي معامل يُستخدم للمقارنة والتأكد من تساوي قيمتين؟",
+    opts: ["=", "==", ":=", "!="],
+    ans: 1,
+    why: "المعامل == للمقارنة (Equality)، أما = الواحدة فهي للتعيين (Assignment) وكتابتها جوه if خطأ شائع جداً في الامتحان الورقي!"
+  }
+];
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+let state = {
+  name: '',
+  mode: 'instant',
+  topic: 'ALL',
+  questions: [],
+  answers: {},
+  currentIdx: 0,
+  showTrans: false,
+  submitted: false,
+  onlyWrong: false
+};
+
+// Wire up Welcome screen controls
+document.getElementById('modeInstant').addEventListener('click', () => selectMode('instant'));
+document.getElementById('modeExam').addEventListener('click', () => selectMode('exam'));
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('homeBtn').addEventListener('click', goHome);
+document.getElementById('earlySubmitBtn').addEventListener('click', submitExam);
+
+document.querySelectorAll('#topicFilters .chip-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#topicFilters .chip-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.topic = btn.dataset.topic;
+  });
+});
+
+document.getElementById('studentName').addEventListener('keydown', e => {
+  if (e.key === 'Enter') startQuiz();
+});
+
+// Keyboard shortcuts during quiz
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizScreen').classList.contains('hidden')) return;
+  if (e.key === 'ArrowLeft') nextQuestion();
+  else if (e.key === 'ArrowRight') prevQuestion();
+});
+
+function selectMode(m) {
+  state.mode = m;
+  document.querySelectorAll('.mode-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.mode === m);
+  });
+}
+
+function startQuiz() {
+  const nameVal = document.getElementById('studentName').value.trim();
+  const errEl = document.getElementById('nameErr');
+  if (!nameVal) {
+    errEl.style.display = 'block';
+    document.getElementById('studentName').focus();
+    return;
+  }
+  errEl.style.display = 'none';
+  state.name = nameVal;
+  state.answers = {};
+  state.currentIdx = 0;
+  state.showTrans = false;
+  state.submitted = false;
+  state.onlyWrong = false;
+
+  let list = state.topic === 'ALL'
+    ? [...ALL_QUESTIONS]
+    : ALL_QUESTIONS.filter(q => q.topic === state.topic);
+
+  if (document.getElementById('shuffleCheck').checked) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
+  state.questions = list;
+
+  document.getElementById('welcomeScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultCard').classList.add('hidden');
+  document.getElementById('hudName').textContent = state.name;
+  document.getElementById('hudMode').innerHTML = state.mode === 'instant'
+    ? '<i class="ri-flashlight-line"></i> تصحيح فوري'
+    : '<i class="ri-file-list-3-line"></i> تسليم الكل';
+
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('welcomeScreen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getVisibleIndices() {
+  if (!state.onlyWrong) return state.questions.map((_, i) => i);
+  const wrong = [];
+  state.questions.forEach((q, i) => {
+    if (state.answers[i] !== q.ans) wrong.push(i);
+  });
+  return wrong;
+}
+
+function chooseOption(qIdx, optIdx) {
+  if (state.mode === 'instant' && state.answers[qIdx] !== undefined) return;
+  if (state.mode === 'exam' && state.submitted) return;
+
+  state.answers[qIdx] = optIdx;
+  renderCurrentView();
+
+  if (state.mode === 'instant' && Object.keys(state.answers).length === state.questions.length) {
+    state.submitted = true;
+    showResultCard();
+    renderCurrentView();
+  }
+}
+
+function goToQuestion(idx) {
+  state.currentIdx = idx;
+  state.showTrans = false;
+  renderCurrentView();
+}
+
+function prevQuestion() {
+  const vis = getVisibleIndices();
+  const pos = vis.indexOf(state.currentIdx);
+  if (pos > 0) {
+    state.currentIdx = vis[pos - 1];
+    state.showTrans = false;
+    renderCurrentView();
+  }
+}
+
+function nextQuestion() {
+  const vis = getVisibleIndices();
+  const pos = vis.indexOf(state.currentIdx);
+  if (pos >= 0 && pos < vis.length - 1) {
+    state.currentIdx = vis[pos + 1];
+    state.showTrans = false;
+    renderCurrentView();
+  }
+}
+
+function toggleTranslation() {
+  state.showTrans = !state.showTrans;
+  renderCurrentView();
+}
+
+function renderCurrentView() {
+  const vis = getVisibleIndices();
+  const slot = document.getElementById('questionSlot');
+  const controls = document.getElementById('qControls');
+  const earlyWrap = document.getElementById('earlySubmitWrap');
+
+  if (vis.length === 0) {
+    slot.innerHTML = '';
+    controls.classList.add('hidden');
+    earlyWrap.classList.add('hidden');
+    updateHUD();
+    return;
+  }
+
+  if (!vis.includes(state.currentIdx)) state.currentIdx = vis[0];
+
+  const idx = state.currentIdx;
+  const posInVis = vis.indexOf(idx);
+  const q = state.questions[idx];
+  const chosen = state.answers[idx];
+  const reveal = (state.mode === 'instant' && chosen !== undefined) || state.submitted;
+  const isCorrect = chosen === q.ans;
+
+  let cardState = '';
+  if (reveal) cardState = isCorrect ? ' state-ok' : ' state-bad';
+
+  let typeBadge = '<span class="qtype">MCQ</span>';
+  if (q.type === 'TF') typeBadge = '<span class="qtype tf">صح / غلط</span>';
+  else if (q.type === 'TRACE') typeBadge = '<span class="qtype trace">Trace the Code</span>';
+  else if (q.type === 'ERROR') typeBadge = '<span class="qtype error">Find the Error</span>';
+
+  const codeHtml = q.code ? `
+    <div class="code-box">
+      <div class="code-bar">
+        <span class="dots">
+          <span class="dot" style="background:#ef4444;"></span>
+          <span class="dot" style="background:#f59e0b;"></span>
+          <span class="dot" style="background:#10b981;"></span>
+          <span style="margin-left:6px;">snippet.cpp</span>
+        </span>
+        <span class="code-tag">C++17 · g++ verified</span>
+      </div>
+      <pre><code>${escapeHtml(q.code)}</code></pre>
+    </div>` : '';
+
+  const optsHtml = q.opts.map((opt, oi) => {
+    let cls = 'opt-btn';
+    let tag = '';
+    if (reveal) {
+      if (oi === q.ans) {
+        cls += ' correct';
+        tag = '<span class="opt-tag">✓ الإجابة الصح</span>';
+      } else if (oi === chosen && chosen !== q.ans) {
+        cls += ' wrong';
+        tag = '<span class="opt-tag">✗ اختيارك</span>';
+      }
+    } else if (oi === chosen) {
+      cls += ' selected';
+      tag = '<span class="opt-tag" style="background:var(--accent);color:#fff;">تم الاختيار</span>';
+    }
+    const dis = reveal ? 'disabled' : '';
+    return `<button type="button" class="${cls}" ${dis} data-qidx="${idx}" data-oidx="${oi}">
+      <span class="opt-ltr">${LETTERS[oi]}</span>
+      <span>${escapeHtml(opt)}</span>
+      ${tag}
+    </button>`;
+  }).join('');
+
+  let fbHtml = '';
+  if (reveal) {
+    const rightText = `${LETTERS[q.ans]}) ${escapeHtml(q.opts[q.ans])}`;
+    if (isCorrect) {
+      fbHtml = `<div class="fb-box ok">
+        <div class="fb-title"><i class="ri-checkbox-circle-fill"></i> عاش يا ${escapeHtml(state.name)}! إجابتك صح 100%</div>
+        <div><strong>التأكيد:</strong> ${escapeHtml(q.why)}</div>
+      </div>`;
+    } else {
+      const prefix = chosen === undefined
+        ? `يا ${escapeHtml(state.name)}، أنت سبت السؤال ده فاضي — الإجابة الصح هي`
+        : `يا ${escapeHtml(state.name)}، الإجابة الصح هي`;
+      fbHtml = `<div class="fb-box bad">
+        <div class="fb-title"><i class="ri-close-circle-fill"></i> ${prefix} <span class="fb-ans-pill">${rightText}</span></div>
+        <div><strong>عشان:</strong> ${escapeHtml(q.why)}</div>
+      </div>`;
+    }
+  }
+
+  slot.innerHTML = `
+    <article class="qcard${cardState}">
+      <div class="qhead">
+        <div class="qhead-l">
+          <span class="qnum">${q.id}</span>
+          ${typeBadge}
+          <span class="qtopic">${q.topicAr}</span>
+        </div>
+        <span class="qtopic">سؤال #${idx + 1} من ${state.questions.length}</span>
+      </div>
+      <div class="qbody">
+        <div class="q-en">${escapeHtml(q.q)}</div>
+        <div class="trans-row">
+          <button type="button" class="trans-btn${state.showTrans ? ' open' : ''}" id="transToggleBtn">
+            <i class="ri-translate-2"></i>
+            <span>${state.showTrans ? 'إخفاء الترجمة العربي' : 'ترجمة السؤال بالعربي'}</span>
+          </button>
+          ${state.showTrans ? `<div class="q-ar">${escapeHtml(q.qAr)}</div>` : ''}
+        </div>
+        ${codeHtml}
+        <div class="opts">${optsHtml}</div>
+        ${fbHtml}
+      </div>
+    </article>
+  `;
+
+  document.getElementById('transToggleBtn').addEventListener('click', toggleTranslation);
+  slot.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      chooseOption(Number(btn.dataset.qidx), Number(btn.dataset.oidx));
+    });
+  });
+
+  controls.classList.remove('hidden');
+  const isFirst = posInVis === 0;
+  const isLast = posInVis === vis.length - 1;
+  const counterLabel = state.onlyWrong
+    ? `مراجعة خطأ ${posInVis + 1} من ${vis.length}`
+    : `السؤال ${posInVis + 1} من ${vis.length}`;
+
+  let nextBtnHtml = '';
+  if (!isLast) {
+    nextBtnHtml = `<button type="button" class="nav-btn primary" id="nextQBtn">
+      السؤال التالي <i class="ri-arrow-left-line"></i>
+    </button>`;
+  } else if (state.mode === 'exam' && !state.submitted) {
+    nextBtnHtml = `<button type="button" class="nav-btn submit-btn" id="submitExamBtn">
+      <i class="ri-send-plane-fill"></i> تسليم الامتحان وحساب النتيجة
+    </button>`;
+  } else if (!state.submitted) {
+    nextBtnHtml = `<button type="button" class="nav-btn submit-btn" id="submitExamBtn">
+      <i class="ri-bar-chart-2-line"></i> إنهاء وعرض النتيجة
+    </button>`;
+  } else {
+    nextBtnHtml = `<button type="button" class="nav-btn" id="scrollTopBtn">
+      <i class="ri-arrow-up-line"></i> النتيجة فوق
+    </button>`;
+  }
+
+  controls.innerHTML = `
+    <button type="button" class="nav-btn" id="prevQBtn" ${isFirst ? 'disabled' : ''}>
+      <i class="ri-arrow-right-line"></i> السؤال السابق
+    </button>
+    <span class="nav-counter">${counterLabel}</span>
+    ${nextBtnHtml}
+  `;
+
+  document.getElementById('prevQBtn').addEventListener('click', prevQuestion);
+  const nextEl = document.getElementById('nextQBtn');
+  if (nextEl) nextEl.addEventListener('click', nextQuestion);
+  const subEl = document.getElementById('submitExamBtn');
+  if (subEl) subEl.addEventListener('click', submitExam);
+  const topEl = document.getElementById('scrollTopBtn');
+  if (topEl) topEl.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  if (state.mode === 'exam' && !state.submitted && !isLast) {
+    const rem = state.questions.length - Object.keys(state.answers).length;
+    document.getElementById('earlySubmitTxt').textContent = rem === 0
+      ? `جاوبت الكل يا ${state.name}! اضغط هنا لتسليم الامتحان الآن`
+      : `تسليم الامتحان الآن (فاضلك ${rem} سؤال)`;
+    earlyWrap.classList.remove('hidden');
+  } else {
+    earlyWrap.classList.add('hidden');
+  }
+
+  updateHUD();
+}
+
+function updateHUD() {
+  const total = state.questions.length;
+  const answeredCount = Object.keys(state.answers).length;
+  let correctCount = 0;
+  state.questions.forEach((q, i) => {
+    if (state.answers[i] === q.ans) correctCount++;
+  });
+
+  document.getElementById('hudProg').textContent = `حلّيت: ${answeredCount} / ${total}`;
+  const scoreEl = document.getElementById('hudScore');
+  if (state.mode === 'instant' || state.submitted) {
+    scoreEl.classList.remove('hidden');
+    scoreEl.textContent = `الدرجة: ${correctCount} / ${total}`;
+  } else {
+    scoreEl.classList.add('hidden');
+  }
+
+  const pct = total ? Math.round((answeredCount / total) * 100) : 0;
+  document.getElementById('pbarFill').style.width = pct + '%';
+
+  const vis = getVisibleIndices();
+  const nav = document.getElementById('qNav');
+  nav.innerHTML = vis.map(i => {
+    const q = state.questions[i];
+    const ch = state.answers[i];
+    let cls = 'qdot';
+    if (state.mode === 'instant' || state.submitted) {
+      if (ch !== undefined) cls += (ch === q.ans ? ' correct' : ' wrong');
+      else if (state.submitted) cls += ' wrong';
+    } else if (ch !== undefined) {
+      cls += ' answered';
+    }
+    if (i === state.currentIdx) cls += ' current';
+    return `<button type="button" class="${cls}" title="${q.id}" data-goto="${i}">${i + 1}</button>`;
+  }).join('');
+
+  nav.querySelectorAll('.qdot').forEach(btn => {
+    btn.addEventListener('click', () => goToQuestion(Number(btn.dataset.goto)));
+  });
+}
+
+function submitExam() {
+  state.submitted = true;
+  showResultCard();
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showResultCard() {
+  const total = state.questions.length;
+  let ok = 0;
+  state.questions.forEach((q, i) => { if (state.answers[i] === q.ans) ok++; });
+  const bad = total - ok;
+  const pct = total ? Math.round((ok / total) * 100) : 0;
+  const circ = 2 * Math.PI * 52;
+  const offset = circ * (1 - pct / 100);
+  const ringColor = pct >= 85 ? '#059669' : (pct >= 65 ? '#0284c7' : '#e11d48');
+
+  let msg = '';
+  if (pct === 100) msg = `عالمي يا ${escapeHtml(state.name)}! قفّلت امتحان C++ بالدرجة النهائية!`;
+  else if (pct >= 85) msg = `ممتاز جدًا يا ${escapeHtml(state.name)}! مستواك عالي وجاهز لامتحان د. صفاء!`;
+  else if (pct >= 65) msg = `كويس يا ${escapeHtml(state.name)}! راجع الغلطات البسيطة وهتقفلها!`;
+  else msg = `ولا يهمك يا ${escapeHtml(state.name)}! راجع شرح الغلطات وجرب تاني وهتفرق معاك جدًا!`;
+
+  const rc = document.getElementById('resultCard');
+  rc.classList.remove('hidden');
+  rc.innerHTML = `
+    <div class="res-ring">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="${ringColor}" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+      </svg>
+      <div class="res-pct">
+        <strong>${pct}%</strong>
+        <span>${ok} / ${total}</span>
+      </div>
+    </div>
+    <div class="res-msg">${msg}</div>
+    <p class="res-sub">إعداد: <strong style="color:var(--primary-dark);">Eng. Ahmed Eid</strong> · C++ Practical Exam (مواصفات د. صفاء)</p>
+    <div class="res-stats">
+      <div class="rstat ok"><strong>${ok}</strong><span>إجابة صحيحة</span></div>
+      <div class="rstat bad"><strong>${bad}</strong><span>إجابة خاطئة</span></div>
+      <div class="rstat tot"><strong>${total}</strong><span>إجمالي الأسئلة</span></div>
+    </div>
+    <div class="res-actions">
+      ${bad > 0 ? `<button type="button" class="btn-sec danger" id="wrongOnlyBtn">
+        <i class="ri-error-warning-line"></i> <span>${state.onlyWrong ? 'عرض كل الأسئلة' : 'مراجعة الأخطاء فقط (' + bad + ')'}</span>
+      </button>` : ''}
+      <button type="button" class="btn-sec" id="retryBtn">
+        <i class="ri-refresh-line"></i> إعادة الاختبار
+      </button>
+      <button type="button" class="btn-sec" id="resHomeBtn">
+        <i class="ri-settings-4-line"></i> تغيير النظام / النطاق
+      </button>
+    </div>
+  `;
+
+  const wrongBtn = document.getElementById('wrongOnlyBtn');
+  if (wrongBtn) wrongBtn.addEventListener('click', toggleWrongOnly);
+  document.getElementById('retryBtn').addEventListener('click', retrySame);
+  document.getElementById('resHomeBtn').addEventListener('click', goHome);
+}
+
+function toggleWrongOnly() {
+  state.onlyWrong = !state.onlyWrong;
+  const vis = getVisibleIndices();
+  if (vis.length > 0) state.currentIdx = vis[0];
+  state.showTrans = false;
+  showResultCard();
+  renderCurrentView();
+}
+
+function retrySame() {
+  state.answers = {};
+  state.currentIdx = 0;
+  state.showTrans = false;
+  state.submitted = false;
+  state.onlyWrong = false;
+  document.getElementById('resultCard').classList.add('hidden');
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>
